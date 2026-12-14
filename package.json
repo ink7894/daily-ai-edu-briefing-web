@@ -1,0 +1,9 @@
+{
+  "name": "daily-ai-edu-briefing-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first PWA for Daily AI & Education Briefing",
+  "scripts": {
+    "build:index": "node scripts/build_index.mjs"
+  }
+}
