@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-15T02:05:31.251Z",
-  "count": 2,
+  "generatedAt": "2026-12-16T05:00:12.055Z",
+  "count": 3,
   "issues": [
+    {
+      "date": "2026-12-16",
+      "title": "【每日 AI 简报｜2026-12-16】盖茨基金会投 400 万美元研发开源数学助教，谷歌推出“不废话”判定模型，OpenAI 与 Anthropic 同日揭示智能体真实差距",
+      "headline": "盖茨基金会投 400 万美元研发开源数学助教，谷歌推出“不废话”判定模型，OpenAI 与 Anthropic 同日揭示智能体真实差距",
+      "summary": "今天精选了 3 条均于 12 月 15 日集中发布的高含金量动态：头条聚焦 盖茨基金会资助麻省大学 400 万美元打造“按真实学习结果训练”的开源 AI 数学助教，次条拆解 Google DeepMind 专为极速打分与分类设计的 Gemini Decision 2，第三条结合 OpenAI 企业报告与 Anthropic 内部 4.3 万个智能体实测看清未来用 AI 的真正分水岭。全文预计阅读时间 6–8 分钟。",
+      "headings": [
+        "一、头条精读（AI + 数学教育）：盖茨基金会出资 400 万美元，把 AI 数学助教从“话术套路”拉回“真实学情”",
+        "二、前沿技术与架构：Google DeepMind 发布 Gemini Decision 2——专职“拍板打分”的极速模型，输出零费用",
+        "三、产业实证与智能体演进：OpenAI 与 Anthropic 同日发报告，揭开“8.1 倍效率差”与“AI 官僚主义”真相"
+      ],
+      "readingMinutes": 8,
+      "hasMermaid": true,
+      "path": "data/briefings/2026-12-16.md"
+    },
     {
       "date": "2026-12-15",
       "title": "【每日 AI 简报｜2026-12-15】AI 数学辅导别只顾着“控答案”，DeepSeek 联手昇腾提速 Agent，个人智能体迎路线分水岭",
