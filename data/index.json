@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-16T05:00:12.055Z",
-  "count": 3,
+  "generatedAt": "2026-12-17T06:55:12.457Z",
+  "count": 4,
   "issues": [
+    {
+      "date": "2026-12-17",
+      "title": "【每日 AI 简报｜2026-12-17】《BMC Medicine》揭教育 AI 认知低 9 分警讯，谷歌发布“非公开”安全大模型 Gemini Titanium，美四州联手起诉中美 9 家 AI 巨头",
+      "headline": "《BMC Medicine》揭教育 AI 认知低 9 分警讯，谷歌发布“非公开”安全大模型 Gemini Titanium，美四州联手起诉中美 9 家 AI 巨头",
+      "summary": "今天精选了 3 条 12 月 15–17 日引发全球关注的高含金量动态：头条聚焦 《BMC Medicine》青少年认知追踪研究与美联社对 AI 重塑大学校园的实地调查，次条拆解 Google DeepMind 专为网络攻防打造、却对公众严格封锁的 Gemini Titanium，第三条关注 美国四州总检察长联合起诉中美 9 家顶尖 AI 实验室、要求“暂停高风险模型训练”的司法碰撞。全文预计阅读时间 6–8 分钟。",
+      "headings": [
+        "一、头条精读（AI + 教育与学习）：用教育类 AI 反而认知低近 9 分？两项最新实证把“AI 伴学”拉回冷静期",
+        "二、前沿技术与安全：Google DeepMind 发布网络防御大模型 Gemini Titanium——15 分钟攻破 370 小时防线，却严禁公众使用",
+        "三、产业治理与法律碰撞：美国四州总检察长联合起诉中美 9 家 AI 实验室，要求法院“叫停高风险模型训练”"
+      ],
+      "readingMinutes": 10,
+      "hasMermaid": true,
+      "path": "data/briefings/2026-12-17.md"
+    },
     {
       "date": "2026-12-16",
       "title": "【每日 AI 简报｜2026-12-16】盖茨基金会投 400 万美元研发开源数学助教，谷歌推出“不废话”判定模型，OpenAI 与 Anthropic 同日揭示智能体真实差距",
