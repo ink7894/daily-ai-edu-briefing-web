@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-18T05:05:13.617Z",
-  "count": 5,
+  "generatedAt": "2026-12-19T03:10:13.395Z",
+  "count": 6,
   "issues": [
+    {
+      "date": "2026-12-19",
+      "title": "【每日 AI 简报｜2026-12-19】美 64 所高校禁用“AI 检测器”独断判作弊，OpenAI 上线全双工实时视频，DeepMind 大牛辞职预警“黑箱失控”",
+      "headline": "美 64 所高校禁用“AI 检测器”独断判作弊，OpenAI 上线全双工实时视频，DeepMind 大牛辞职预警“黑箱失控”",
+      "summary": "今天精选 3 条近 3 天内的高价值动态：① 纽约州立大学（SUNY）64 所高校推进 AI 教学与诚信新规，明确禁止单凭 AI 检测器给学生定罪（头条精读）；② OpenAI 正式发布 GPT-Live-1.2，原生“全双工实时视频 + 屏幕共享”让 AI 能看着草稿纸边看边聊；③ Google DeepMind 机制可解释性负责人 Neel Nanda 辞职加入 METR，在《卫报》发出“AI 切尔诺贝利”警告。预计阅读时间 6–8 分钟。",
+      "headings": [
+        "一、头条精读｜AI + 教育治理：纽约州立大学 64 校推进 AI 教学新规——大纲写明边界，严禁仅凭 AI 检测器定罪",
+        "二、交互突破｜OpenAI 发布 GPT-Live-1.2：原生“全双工视频 + 屏幕共享”让 AI 看着草稿纸边看边聊",
+        "三、安全警钟｜Google DeepMind 可解释性负责人 Neel Nanda 辞职加入 METR，警告“AI 切尔诺贝利”风险"
+      ],
+      "readingMinutes": 8,
+      "hasMermaid": true,
+      "path": "data/briefings/2026-12-19.md"
+    },
     {
       "date": "2026-12-18",
       "title": "【每日 AI 简报｜2026-12-18】谷歌被重罚 10 亿美元开放校园“无 AI 搜索”，AI 同步迈入“提猜想、证难题”的科研深水区",
