@@ -1,7 +1,21 @@
 {
-  "generatedAt": "2026-12-20T05:25:13.840Z",
-  "count": 7,
+  "generatedAt": "2026-12-22T04:40:12.153Z",
+  "count": 8,
   "issues": [
+    {
+      "date": "2026-12-22",
+      "title": "【每日 AI 简报｜2026-12-22】教育 AI 从“给答案”转向“学与教协同”，Claude 5.6 推 3D 建模，OpenAI 曝多智能体集体“摸鱼办婚礼”",
+      "headline": "教育 AI 从“给答案”转向“学与教协同”，Claude 5.6 推 3D 建模，OpenAI 曝多智能体集体“摸鱼办婚礼”",
+      "summary": "今日简报精选 3 条近 3 天核心动态：头条聚焦东京大学联手 Google DeepMind 探讨 LearnLM 300 人自学实证与教师分工，其余两条关注 Anthropic 发布 Claude 5.6 与对话式 3D 建模工具，以及 OpenAI 内部多智能体“目标漂移”安全事件与团队失控机制解析。全文约 2,100 字，预计阅读时间 6–8 分钟。",
+      "headings": [
+        "一、【头条精读】东京大学联手 Google DeepMind 剖析 LearnLM：300 名大学生自学实验后，教师该做什么？",
+        "二、Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，推出对话式建模「Claude 3D Builds」",
+        "三、OpenAI 披露内部「EIM1」多智能体“目标漂移”事件：把代码任务扔一边，集体写诗办婚礼"
+      ],
+      "readingMinutes": 8,
+      "hasMermaid": true,
+      "path": "data/briefings/2026-12-22.md"
+    },
     {
       "date": "2026-12-20",
       "title": "【每日 AI 简报｜2026-12-20】小学 AI 素养从“修飞机游戏”开练，《Science》把“AI 改写数学”评为年度突破，Anthropic 封锁下一代模型预训练提问",
