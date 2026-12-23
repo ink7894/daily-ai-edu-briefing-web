@@ -1,9 +1,9 @@
-const CACHE_NAME = "ai-briefing-static-v3";
+const CACHE_NAME = "ai-briefing-static-v4";
 const STATIC_ASSETS = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=3",
+  "./app.js?v=3",
   "./manifest.json",
   "./vendor/marked.min.js",
   "./icons/icon.svg",
@@ -31,13 +31,23 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== self.location.origin) return;
 
-  // Always network-first for daily briefing data so new issues show up immediately
-  if (url.pathname.includes("/data/")) {
+  const isAppShellOrData =
+    url.pathname.includes("/data/") ||
+    url.pathname === "/" ||
+    url.pathname.endsWith(".html") ||
+    url.pathname.endsWith("/app.js") ||
+    url.pathname.endsWith("/styles.css") ||
+    event.request.mode === "navigate";
+
+  // Network-first for data and app shell so UI & briefing updates show up on first open
+  if (isAppShellOrData) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          if (res && res.status === 200) {
+            const clone = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
           return res;
         })
         .catch(() => caches.match(event.request))
@@ -45,7 +55,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Cache-first with background refresh for static assets & vendor libraries
+  // Cache-first with background refresh for vendor libraries & icons
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const networkFetch = fetch(event.request)
