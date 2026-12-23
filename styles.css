@@ -7,6 +7,8 @@
   --muted: #768291;
   --accent: #2452B8;
   --accent-soft: #ECF2FC;
+  --weekly: #0F766E;
+  --weekly-soft: #E8F5F3;
   --border: #E7E3DA;
   --shadow: 0 2px 14px rgba(24, 32, 46, 0.05);
   --radius: 16px;
@@ -24,6 +26,8 @@
   --muted: #8493A6;
   --accent: #78A6FF;
   --accent-soft: #1B2942;
+  --weekly: #5EEAD4;
+  --weekly-soft: #143232;
   --border: #26303F;
   --shadow: 0 4px 18px rgba(0, 0, 0, 0.28);
 }
@@ -181,6 +185,15 @@ html, body {
   letter-spacing: 0.02em;
 }
 
+.date-pill-weekly {
+  background: var(--weekly);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .date-pill-weekly {
+  color: #0D1F1F;
+}
+
 .meta-pill {
   display: inline-flex;
   align-items: center;
@@ -230,6 +243,31 @@ html, body {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.companion-bar {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.companion-btn {
+  width: 100%;
+  border: none;
+  background: var(--weekly-soft);
+  color: var(--weekly);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.companion-btn:active {
+  opacity: 0.8;
 }
 
 /* Article Prose */
@@ -378,6 +416,14 @@ html, body {
 
 .prose tr:last-child td {
   border-bottom: none;
+}
+
+.prose td em {
+  display: inline-block;
+  margin-top: 3px;
+  font-style: normal;
+  font-size: 0.86em;
+  color: var(--muted);
 }
 
 /* Mermaid Diagrams */
@@ -541,6 +587,37 @@ html, body {
 
 .drawer-search:focus {
   border-color: var(--accent);
+}
+
+.drawer-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 12px;
+}
+
+.drawer-tab {
+  flex: 1;
+  height: 34px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.drawer-tab.active {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--accent);
+}
+
+.archive-tag-weekly {
+  color: var(--weekly);
+  font-weight: 700;
 }
 
 .drawer-list {

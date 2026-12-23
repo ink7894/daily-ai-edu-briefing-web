@@ -56,6 +56,7 @@
       <h1 class="hero-title" id="issue-title">正在加载今日简报…</h1>
       <p class="hero-summary" id="issue-summary"></p>
       <div class="topic-chips" id="topic-chips"></div>
+      <div class="companion-bar hidden" id="companion-bar"></div>
     </section>
 
     <article class="article-card prose" id="article-content">
@@ -93,6 +94,11 @@
     </div>
     <div class="drawer-search-wrap">
       <input type="search" id="archive-search" class="drawer-search" placeholder="搜索日期、标题或关键词…" autocomplete="off" />
+    </div>
+    <div class="drawer-tabs" id="archive-tabs" role="tablist" aria-label="按类型筛选">
+      <button type="button" class="drawer-tab active" data-filter="all" role="tab" aria-selected="true">全部</button>
+      <button type="button" class="drawer-tab" data-filter="daily" role="tab" aria-selected="false">每日简报</button>
+      <button type="button" class="drawer-tab" data-filter="weekly-ranking" role="tab" aria-selected="false">榜单周报</button>
     </div>
     <div class="drawer-list" id="archive-list"></div>
   </aside>

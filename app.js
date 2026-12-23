@@ -1,7 +1,8 @@
 (() => {
   const state = {
     issues: [],
-    currentDate: null,
+    currentId: null,
+    archiveFilter: "all",
     currentMarkdown: "",
     mermaidLoaded: false,
     mermaidCounter: 0
@@ -22,6 +23,7 @@
     issueTitle: document.getElementById("issue-title"),
     issueSummary: document.getElementById("issue-summary"),
     topicChips: document.getElementById("topic-chips"),
+    companionBar: document.getElementById("companion-bar"),
     articleContent: document.getElementById("article-content"),
     btnPrev: document.getElementById("btn-prev"),
     btnNext: document.getElementById("btn-next"),
@@ -33,6 +35,7 @@
     drawerSub: document.getElementById("drawer-sub"),
     btnCloseArchive: document.getElementById("btn-close-archive"),
     archiveSearch: document.getElementById("archive-search"),
+    archiveTabs: document.getElementById("archive-tabs"),
     archiveList: document.getElementById("archive-list"),
     diagramModal: document.getElementById("diagram-modal"),
     modalBody: document.getElementById("modal-diagram-body"),
@@ -230,6 +233,10 @@
     await renderMermaidBlocks();
   }
 
+  function formatPagerLabel(item) {
+    return item.type === "weekly-ranking" ? `${item.date} · 榜单周报` : item.date;
+  }
+
   function updatePager(currentIndex) {
     // issues are sorted newest-first (index 0 is latest)
     const older = state.issues[currentIndex + 1];
@@ -237,40 +244,93 @@
 
     if (older) {
       els.btnPrev.classList.remove("hidden");
-      els.prevDate.textContent = older.date;
-      els.btnPrev.onclick = () => selectIssue(older.date, true);
+      els.prevDate.textContent = formatPagerLabel(older);
+      els.btnPrev.onclick = () => selectIssue(older.id, true);
     } else {
       els.btnPrev.classList.add("hidden");
     }
 
     if (newer) {
       els.btnNext.classList.remove("hidden");
-      els.nextDate.textContent = newer.date;
-      els.btnNext.onclick = () => selectIssue(newer.date, true);
+      els.nextDate.textContent = formatPagerLabel(newer);
+      els.btnNext.onclick = () => selectIssue(newer.id, true);
     } else {
       els.btnNext.classList.add("hidden");
     }
   }
 
-  async function selectIssue(date, pushUrl = false) {
-    const idx = state.issues.findIndex((item) => item.date === date);
+  function renderCompanionBar(issue) {
+    const companion = state.issues.find(
+      (item) => item.date === issue.date && item.id !== issue.id
+    );
+    if (!companion) {
+      els.companionBar.classList.add("hidden");
+      els.companionBar.innerHTML = "";
+      return;
+    }
+
+    els.companionBar.classList.remove("hidden");
+    const isGoingWeekly = companion.type === "weekly-ranking";
+    const label = isGoingWeekly
+      ? "同日独立周报：查看本期 AI 榜单周报 →"
+      : "同日每日简报：返回当日 AI 前沿简报 →";
+
+    els.companionBar.innerHTML = "";
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "companion-btn";
+    btn.textContent = label;
+    btn.addEventListener("click", () => selectIssue(companion.id, true));
+    els.companionBar.appendChild(btn);
+  }
+
+  function resolveIssueIdFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const requestedId = params.get("id");
+    if (requestedId) {
+      const hit = state.issues.find((i) => i.id === requestedId);
+      if (hit) return hit.id;
+    }
+    const requestedDate = params.get("date");
+    if (requestedDate) {
+      const exact = state.issues.find((i) => i.id === requestedDate);
+      if (exact) return exact.id;
+      const byDate =
+        state.issues.find((i) => i.date === requestedDate && i.type === "daily") ||
+        state.issues.find((i) => i.date === requestedDate);
+      if (byDate) return byDate.id;
+    }
+    return state.issues.length ? state.issues[0].id : null;
+  }
+
+  async function selectIssue(issueId, pushUrl = false) {
+    const idx = state.issues.findIndex((item) => item.id === issueId || item.date === issueId);
     if (idx === -1) return;
 
     const issue = state.issues[idx];
-    state.currentDate = issue.date;
+    const isWeekly = issue.type === "weekly-ranking";
+    state.currentId = issue.id;
 
     if (pushUrl) {
       const url = new URL(window.location.href);
-      url.searchParams.set("date", issue.date);
-      window.history.pushState({ date: issue.date }, "", url);
+      if (isWeekly) {
+        url.searchParams.set("id", issue.id);
+        url.searchParams.delete("date");
+      } else {
+        url.searchParams.set("date", issue.date);
+        url.searchParams.delete("id");
+      }
+      window.history.pushState({ id: issue.id }, "", url);
     }
 
-    document.title = `${issue.date}｜每日 AI 简报`;
-    els.issueDate.textContent = issue.date;
-    els.issueReadtime.textContent = `约 ${issue.readingMinutes || 6} 分钟`;
+    document.title = isWeekly ? `${issue.date}｜AI 榜单周报` : `${issue.date}｜每日 AI 简报`;
+    els.issueDate.textContent = isWeekly ? `${issue.date} · 榜单周报` : issue.date;
+    els.issueDate.classList.toggle("date-pill-weekly", isWeekly);
+    els.issueReadtime.textContent = `约 ${issue.readingMinutes || (isWeekly ? 3 : 6)} 分钟`;
     els.issueTitle.textContent = issue.headline || issue.title;
     els.issueSummary.textContent = issue.summary || "";
 
+    renderCompanionBar(issue);
     updatePager(idx);
     renderArchiveList(els.archiveSearch.value);
 
@@ -282,35 +342,40 @@
       await renderMarkdown(md);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (err) {
-      els.articleContent.innerHTML = `<div class="empty-state">加载 ${escapeHtml(issue.date)} 简报失败：${escapeHtml(err.message)}</div>`;
+      els.articleContent.innerHTML = `<div class="empty-state">加载 ${escapeHtml(issue.date)} 内容失败：${escapeHtml(err.message)}</div>`;
     }
   }
 
   function renderArchiveList(keyword = "") {
     const q = keyword.trim().toLowerCase();
     const filtered = state.issues.filter((item) => {
+      if (state.archiveFilter !== "all" && item.type !== state.archiveFilter) {
+        return false;
+      }
       if (!q) return true;
-      const hay = `${item.date} ${item.title} ${item.headline} ${item.summary} ${(item.headings || []).join(" ")}`.toLowerCase();
+      const hay = `${item.date} ${item.typeLabel || ""} ${item.title} ${item.headline} ${item.summary} ${(item.headings || []).join(" ")}`.toLowerCase();
       return hay.includes(q);
     });
 
     if (!filtered.length) {
-      els.archiveList.innerHTML = `<div class="empty-state">没有找到匹配的简报</div>`;
+      els.archiveList.innerHTML = `<div class="empty-state">没有找到匹配的内容</div>`;
       return;
     }
 
     els.archiveList.innerHTML = "";
     filtered.forEach((item) => {
+      const isWeekly = item.type === "weekly-ranking";
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `archive-item${item.date === state.currentDate ? " active" : ""}`;
+      btn.className = `archive-item${item.id === state.currentId ? " active" : ""}`;
+      const typeTag = isWeekly ? `<span class="archive-tag-weekly">榜单周报</span> · ` : "";
       btn.innerHTML = `
-        <div class="archive-item-date">${escapeHtml(item.date)} · 约 ${item.readingMinutes || 6} 分钟</div>
+        <div class="archive-item-date">${escapeHtml(item.date)} · ${typeTag}约 ${item.readingMinutes || (isWeekly ? 3 : 6)} 分钟</div>
         <div class="archive-item-title">${escapeHtml(item.headline || item.title)}</div>
       `;
       btn.addEventListener("click", () => {
         closeArchive();
-        selectIssue(item.date, true);
+        selectIssue(item.id, true);
       });
       els.archiveList.appendChild(btn);
     });
@@ -330,7 +395,7 @@
 
   function bindEvents() {
     els.btnHome.addEventListener("click", () => {
-      if (state.issues.length) selectIssue(state.issues[0].date, true);
+      if (state.issues.length) selectIssue(state.issues[0].id, true);
     });
 
     els.btnArchive.addEventListener("click", openArchive);
@@ -340,6 +405,21 @@
     els.archiveSearch.addEventListener("input", (e) => {
       renderArchiveList(e.target.value);
     });
+
+    if (els.archiveTabs) {
+      els.archiveTabs.addEventListener("click", (e) => {
+        const tab = e.target.closest(".drawer-tab");
+        if (!tab) return;
+        const filter = tab.getAttribute("data-filter") || "all";
+        state.archiveFilter = filter;
+        els.archiveTabs.querySelectorAll(".drawer-tab").forEach((btn) => {
+          const active = btn === tab;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderArchiveList(els.archiveSearch.value);
+      });
+    }
 
     els.btnFont.addEventListener("click", () => {
       const cur = els.html.getAttribute("data-font") || "md";
@@ -365,12 +445,9 @@
     });
 
     window.addEventListener("popstate", () => {
-      const params = new URLSearchParams(window.location.search);
-      const date = params.get("date");
-      if (date && state.issues.some((i) => i.date === date)) {
-        selectIssue(date, false);
-      } else if (state.issues.length) {
-        selectIssue(state.issues[0].date, false);
+      const targetId = resolveIssueIdFromUrl();
+      if (targetId) {
+        selectIssue(targetId, false);
       }
     });
   }
@@ -387,10 +464,18 @@
       const res = await fetch(`./data/index.json?t=${Date.now()}`, { cache: "no-cache" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      state.issues = Array.isArray(data.issues) ? data.issues : [];
+      state.issues = (Array.isArray(data.issues) ? data.issues : []).map((item) => ({
+        ...item,
+        id: item.id || item.date,
+        type: item.type || "daily",
+        typeLabel: item.typeLabel || (item.type === "weekly-ranking" ? "AI 榜单周报" : "每日简报")
+      }));
 
       els.archiveCount.textContent = String(state.issues.length);
-      els.drawerSub.textContent = `共 ${state.issues.length} 期`;
+      const weeklyCount = state.issues.filter((i) => i.type === "weekly-ranking").length;
+      els.drawerSub.textContent = weeklyCount > 0
+        ? `共 ${state.issues.length} 期（含 ${weeklyCount} 期榜单周报）`
+        : `共 ${state.issues.length} 期`;
 
       if (!state.issues.length) {
         els.issueDate.textContent = "暂无内容";
@@ -399,13 +484,10 @@
         return;
       }
 
-      const params = new URLSearchParams(window.location.search);
-      const requested = params.get("date");
-      const targetDate = requested && state.issues.some((i) => i.date === requested)
-        ? requested
-        : state.issues[0].date;
-
-      await selectIssue(targetDate, false);
+      const targetId = resolveIssueIdFromUrl();
+      if (targetId) {
+        await selectIssue(targetId, false);
+      }
     } catch (err) {
       els.issueDate.textContent = "加载异常";
       els.issueTitle.textContent = "无法读取简报索引";

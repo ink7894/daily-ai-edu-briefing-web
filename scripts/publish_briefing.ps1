@@ -44,26 +44,52 @@ if (-not $issue) {
 }
 
 $config = $null
-if (Test-Path $configPath) {
+if ((-not $SkipGit -or -not $SkipBark) -and (Test-Path $configPath)) {
     $config = Read-JsonUtf8 $configPath
 }
 
 $branch = if ($config -and $config.git_branch) { $config.git_branch } else { "main" }
 $pushedToGit = $false
 
+function Invoke-Git([string[]]$GitArgs) {
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $output = & git -C $repoDir @GitArgs 2>&1 | ForEach-Object { $_.ToString() }
+        $exitCode = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    return [PSCustomObject]@{
+        ExitCode = $exitCode
+        Output   = $output
+    }
+}
+
 # 2. Commit and push to GitHub (triggers Vercel auto-deploy)
 if (-not $SkipGit) {
     Write-Output "[2/3] Checking Git remote and pushing ..."
-    $remotes = (& git -C $repoDir remote) 2>$null
-    if ($remotes -and ($remotes -contains "origin")) {
-        & git -C $repoDir add data/
-        $status = (& git -C $repoDir status --porcelain data/)
-        if ($status) {
-            & git -C $repoDir commit -m "chore(briefing): publish $($issue.date)"
-            if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
+    $remoteRes = Invoke-Git @("remote")
+    $remotes = $remoteRes.Output
+    if ($remoteRes.ExitCode -eq 0 -and $remotes -and ($remotes -contains "origin")) {
+        $addRes = Invoke-Git @("-c", "core.autocrlf=false", "add", "data/")
+        if ($addRes.ExitCode -ne 0) {
+            throw "git add failed: $($addRes.Output -join '; ')"
         }
-        & git -C $repoDir push origin $branch
-        if ($LASTEXITCODE -ne 0) { throw "git push failed" }
+        $statusRes = Invoke-Git @("status", "--porcelain", "data/")
+        if ($statusRes.ExitCode -ne 0) {
+            throw "git status failed: $($statusRes.Output -join '; ')"
+        }
+        if ($statusRes.Output) {
+            $commitRes = Invoke-Git @("commit", "-m", "chore(briefing): publish $($issue.date)")
+            if ($commitRes.ExitCode -ne 0) {
+                throw "git commit failed: $($commitRes.Output -join '; ')"
+            }
+        }
+        $pushRes = Invoke-Git @("-c", "http.sslBackend=openssl", "push", "origin", $branch)
+        if ($pushRes.ExitCode -ne 0) {
+            throw "git push failed: $($pushRes.Output -join '; ')"
+        }
         $pushedToGit = $true
         Write-Output "Git push succeeded ($branch)."
     } else {
