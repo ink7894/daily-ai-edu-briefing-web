@@ -202,8 +202,24 @@
     });
   }
 
+  function normalizeMarkdownBold(md) {
+    const placeholders = [];
+    const stash = (match) => {
+      const token = `\u0000CODE_${placeholders.length}\u0000`;
+      placeholders.push(match);
+      return token;
+    };
+    let safe = md.replace(/```[\s\S]*?```/g, stash);
+    safe = safe.replace(/`[^`\n]+`/g, stash);
+    safe = safe.replace(/\*\*([^\n*]+?)\*\*/g, (m, inner) => {
+      if (!inner.trim()) return m;
+      return `<strong>${inner}</strong>`;
+    });
+    return safe.replace(/\u0000CODE_(\d+)\u0000/g, (_, idx) => placeholders[Number(idx)]);
+  }
+
   async function renderMarkdown(md) {
-    const bodyMd = stripLeadingTitleAndIntro(md);
+    const bodyMd = normalizeMarkdownBold(stripLeadingTitleAndIntro(md));
     if (window.marked) {
       window.marked.setOptions({ gfm: true, breaks: false });
       els.articleContent.innerHTML = window.marked.parse(bodyMd);
