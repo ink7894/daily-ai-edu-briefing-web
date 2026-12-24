@@ -1,7 +1,24 @@
 {
-  "generatedAt": "2026-12-23T04:10:21.770Z",
-  "count": 10,
+  "generatedAt": "2026-12-24T02:58:42.244Z",
+  "count": 11,
   "issues": [
+    {
+      "id": "2026-12-24",
+      "date": "2026-12-24",
+      "type": "daily",
+      "typeLabel": "每日简报",
+      "title": "【每日 AI 简报｜2026-12-24】英国教育部出资排查 AI“认知卸载”，DeepMind 给智能体装上毫秒级门卫，OpenAI 边造 RISC-V 芯片边推 35 秒熔断",
+      "headline": "英国教育部出资排查 AI“认知卸载”，DeepMind 给智能体装上毫秒级门卫，OpenAI 边造 RISC-V 芯片边推 35 秒熔断",
+      "summary": "今日简报精选 3 条近 3 天高价值动态：头条聚焦英国教育部（DfE）正式出资评估生成式 AI 对青少年认知发展与写作数学基础的影响；其余两条关注 Google DeepMind 公布智能体“实时安全监控器”（已落地 Antigravity 与 Gemini），以及 OpenAI 连发重磅——GPT-Ada 从零设计出能启动 Linux 的 RISC-V 芯片，次日上线“Control Room”35 秒安全熔断机制。全文约 2,300 字，预计阅读时间 6–8 分钟。",
+      "headings": [
+        "一、【头条精读】英国教育部出资 £98,402 调查“AI 如何影响学生大脑”：越省力的工具，越要警惕“认知卸载”",
+        "二、Google DeepMind 公布智能体“实时安全监控器”：1 毫秒级混合门卫拦截提示词注入",
+        "三、OpenAI 两日连发：GPT-Ada 凭文字造出能跑 Linux 的芯片，Control Room 立下 35 秒硬熔断"
+      ],
+      "readingMinutes": 10,
+      "hasMermaid": true,
+      "path": "data/briefings/2026-12-24.md"
+    },
     {
       "id": "2026-12-23",
       "date": "2026-12-23",
