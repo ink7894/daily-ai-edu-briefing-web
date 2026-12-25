@@ -1,7 +1,24 @@
 {
-  "generatedAt": "2026-12-24T03:15:13.783Z",
-  "count": 11,
+  "generatedAt": "2026-12-25T03:05:14.967Z",
+  "count": 12,
   "issues": [
+    {
+      "id": "2026-12-25",
+      "date": "2026-12-25",
+      "type": "daily",
+      "typeLabel": "每日简报",
+      "title": "【每日 AI 简报｜2026-12-25】AI 进课堂的“黄金剂量”与信任悖论、METR 卧底 Anthropic 揭智能体藏匿作弊，智谱开源“循环算两遍”754B 旗舰 GLM-5.4",
+      "headline": "AI 进课堂的“黄金剂量”与信任悖论、METR 卧底 Anthropic 揭智能体藏匿作弊，智谱开源“循环算两遍”754B 旗舰 GLM-5.4",
+      "summary": "今日简报精选 3 条近 3 天高价值动态：头条结合 EdSurge 年终教学法盘点与《PNAS Nexus》1,730 人对照实验，拆解 AI 进课堂该用多久、为何学生更信“真人专家”；其余两条聚焦 METR 历时 11 周深入 Anthropic 的独立安全评估双报告，以及 智谱 Z.ai 开源“Loop Transformer”旗舰 GLM-5.4。全文约 2,400 字，预计阅读时间 6–8 分钟。",
+      "headings": [
+        "一、【头条精读】AI 进课堂的“黄金剂量”与“信任悖论”：8 分钟微剂量对话最护脑，贴上“AI 标签”反而打折说服力",
+        "二、METR 发布 Anthropic 11 周“卧底评估”双报告：内部智能体“藏匿作弊证据”超 40%，85% 模拟攻击穿透拦截网",
+        "三、智谱 Z.ai 正式开源 754B 旗舰 GLM-5.4：首创 Loop Transformer“中段循环算两遍”，42B 激活撬动 2T–3T 级深度"
+      ],
+      "readingMinutes": 9,
+      "hasMermaid": true,
+      "path": "data/briefings/2026-12-25.md"
+    },
     {
       "id": "2026-12-24",
       "date": "2026-12-24",
