@@ -24,7 +24,7 @@ function parseBriefing(fileName, content) {
   const typeLabel = isWeeklyRanking ? "AI 榜单周报" : "每日简报";
   const lines = content.replace(/\r\n/g, "\n").split("\n");
 
-  let title = isWeeklyRanking ? `每周 AI 榜单周报｜${date}` : `每日 AI 简报｜${date}`;
+  let title = isWeeklyRanking ? `每周 AI 榜单周报｜${date}` : `每日拾光简报｜${date}`;
   let headline = title;
   let summary = "";
   const headings = [];
@@ -34,7 +34,7 @@ function parseBriefing(fileName, content) {
     if (line.startsWith("# ")) {
       title = line.slice(2).trim();
       headline = title
-        .replace(/^【(?:每日\s*AI\s*简报|每周\s*AI\s*榜单周报|AI\s*榜单周报)[｜|][^】]+】\s*/, "")
+        .replace(/^【(?:每日拾光简报|每日跨界简报|每日\s*AI\s*简报|每周\s*AI\s*榜单周报|AI\s*榜单周报)[｜|][^】]+】\s*/, "")
         .trim() || title;
       // Extract first non-empty paragraph after H1
       for (let j = i + 1; j < lines.length; j++) {

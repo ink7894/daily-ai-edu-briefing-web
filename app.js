@@ -273,7 +273,7 @@
     const isGoingWeekly = companion.type === "weekly-ranking";
     const label = isGoingWeekly
       ? "同日独立周报：查看本期 AI 榜单周报 →"
-      : "同日每日简报：返回当日 AI 前沿简报 →";
+      : "同日每日简报：返回当日拾光简报 →";
 
     els.companionBar.innerHTML = "";
     const btn = document.createElement("button");
@@ -323,7 +323,7 @@
       window.history.pushState({ id: issue.id }, "", url);
     }
 
-    document.title = isWeekly ? `${issue.date}｜AI 榜单周报` : `${issue.date}｜每日 AI 简报`;
+    document.title = isWeekly ? `${issue.date}｜AI 榜单周报` : `${issue.date}｜每日拾光简报`;
     els.issueDate.textContent = isWeekly ? `${issue.date} · 榜单周报` : issue.date;
     els.issueDate.classList.toggle("date-pill-weekly", isWeekly);
     els.issueReadtime.textContent = `约 ${issue.readingMinutes || (isWeekly ? 3 : 6)} 分钟`;

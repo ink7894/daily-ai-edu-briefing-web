@@ -116,7 +116,7 @@ if (-not $SkipBark) {
     }
 
     $titlePrefix = if ($TestPush) { "[Test] " } else { "" }
-    $cnLabel = ([string][char]0x6BCF) + ([string][char]0x65E5) + " AI " + ([string][char]0x7B80) + ([string][char]0x62A5)
+    $cnLabel = ([string][char]0x6BCF) + ([string][char]0x65E5) + ([string][char]0x62FE) + ([string][char]0x5149) + ([string][char]0x7B80) + ([string][char]0x62A5)
     $payload = @{
         title = "$titlePrefix$cnLabel | $($issue.date)"
         body  = if ($issue.headline) { $issue.headline } else { $issue.title }
