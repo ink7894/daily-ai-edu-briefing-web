@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-28T03:05:12.188Z",
-  "count": 15,
+  "generatedAt": "2026-12-28T03:10:12.529Z",
+  "count": 16,
   "issues": [
     {
       "id": "2026-12-28",
@@ -18,6 +18,24 @@
       "readingMinutes": 9,
       "hasMermaid": true,
       "path": "data/briefings/2026-12-28.md"
+    },
+    {
+      "id": "2026-12-28-ranking",
+      "date": "2026-12-28",
+      "type": "weekly-ranking",
+      "typeLabel": "AI 榜单周报",
+      "title": "【每周 AI 榜单周报｜2026-12-28】本周仍不用换订阅，留意 Claude 高数误拦截与 DeepSeek 1214 新档",
+      "headline": "本周仍不用换订阅，留意 Claude 高数误拦截与 DeepSeek 1214 新档",
+      "summary": "本周不用换订阅。 圣诞前后海外旗舰无新一轮洗牌，LiveBench 2.0 仍由 Claude Opus 5.6 与 Gemini 4 Neon 领跑；但本周最值得留意的实测新信号，是 Claude Opus 5.6 在 MathArena 研究级数学集暴露了“安全风控误杀高数题”的问题，而 DeepSeek V4.1 Flash 刚更新 1214 档位并继续霸榜真实调用量。全文预计阅读时间 3–4 分钟。",
+      "headings": [
+        "一、本周核心榜单速览",
+        "二、对照你手头在用工具的建议",
+        "三、值得塞进「3 道题私房盲测」的新面孔",
+        "四、慢更新与暂不采信项（防误导）"
+      ],
+      "readingMinutes": 6,
+      "hasMermaid": false,
+      "path": "data/briefings/2026-12-28-ranking.md"
     },
     {
       "id": "2026-12-27",
